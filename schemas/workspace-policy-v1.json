@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "Policy": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "mdp-policy-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "principal": {
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Principal",
+          "type": "string"
+        },
+        "permitted_sources": {
+          "items": {
+            "maxLength": 120,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+            "type": "string"
+          },
+          "maxItems": 4000,
+          "title": "Permitted Sources",
+          "type": "array"
+        },
+        "permitted_rights": {
+          "items": {
+            "enum": [
+              "synthetic",
+              "licensed"
+            ],
+            "type": "string"
+          },
+          "title": "Permitted Rights",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "principal",
+        "permitted_sources",
+        "permitted_rights"
+      ],
+      "title": "Policy",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "fintech-workspace-policy-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "core_policy": {
+      "$ref": "#/$defs/Policy"
+    },
+    "permissions": {
+      "items": {
+        "enum": [
+          "run",
+          "read",
+          "export",
+          "backup",
+          "restore",
+          "purge"
+        ],
+        "type": "string"
+      },
+      "title": "Permissions",
+      "type": "array"
+    },
+    "retention_days": {
+      "maximum": 3650,
+      "minimum": 1,
+      "title": "Retention Days",
+      "type": "integer"
+    },
+    "rights_basis": {
+      "enum": [
+        "project_owned_synthetic",
+        "operator_verified_research_storage"
+      ],
+      "title": "Rights Basis",
+      "type": "string"
+    },
+    "max_storage_bytes": {
+      "default": 64000000,
+      "maximum": 1000000000,
+      "minimum": 1000000,
+      "title": "Max Storage Bytes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "core_policy",
+    "permissions",
+    "retention_days",
+    "rights_basis"
+  ],
+  "title": "WorkspacePolicy",
+  "type": "object"
+}

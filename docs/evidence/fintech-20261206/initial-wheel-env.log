@@ -1,0 +1,3 @@
+Using CPython 3.12.12 interpreter at: /opt/homebrew/opt/python@3.12/bin/python3.12
+Creating virtual environment at: /Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-07-wheel
+Activate with: source '/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-07-wheel/bin/activate'

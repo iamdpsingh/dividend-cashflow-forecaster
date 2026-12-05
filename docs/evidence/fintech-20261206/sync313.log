@@ -1,0 +1,56 @@
+Using CPython 3.13.4 interpreter at: /Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13
+Creating virtual environment at: /Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-07-real313
+Resolved 50 packages in 2ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 49 packages in 303ms
+ + annotated-types==0.8.0
+ + attrs==26.1.0
+ + boolean-py==5.0
+ + cachecontrol==0.15.0
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + coverage==7.18.0
+ + cyclonedx-python-lib==11.14.0
+ + defusedxml==0.7.1
+ + dividend-cashflow-forecaster==0.1.0 (from file:///Volumes/Work/Data%20Engineer%20Projects/YANTRIKA/dividend-cashflow-forecaster)
+ + filelock==4.3.3
+ + hatchling==1.33.0
+ + idna==3.21
+ + iniconfig==2.3.1
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + license-expression==30.4.4
+ + markdown-it-py==4.3.0
+ + mdurl==0.1.2
+ + msgpack==1.2.4
+ + packageurl-python==0.17.6
+ + packaging==26.4
+ + pathspec==1.1.1
+ + pip==26.3
+ + pip-api==0.0.35
+ + pip-audit==2.10.1
+ + pip-requirements-parser==32.0.1
+ + platformdirs==4.14.9
+ + pluggy==1.7.0
+ + py-serializable==2.2.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.2.0
+ + pytest-cov==7.1.0
+ + referencing==0.37.0
+ + requests==2.34.2
+ + rich==15.0.0
+ + rpds-py==2026.9.1
+ + ruff==0.17.6
+ + sortedcontainers==2.4.0
+ + tomli==2.5.0
+ + tomli-w==1.2.0
+ + tomlkit==0.15.3
+ + trove-classifiers==2026.9.21.13
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
