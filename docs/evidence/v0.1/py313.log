@@ -1,0 +1,11 @@
+.........................................                                [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.12-final-0 _______________
+
+Coverage JSON written to file .local/coverage313.json
+Required test coverage of 90% reached. Total coverage: 94.46%
+41 passed in 1.23s
+Using CPython 3.12.12 interpreter at: /opt/homebrew/opt/python@3.12/bin/python3.12
+Removed virtual environment at: /Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/mdp-v01/py313/arthaventure-dividend-cashflow-forecaster
+Creating virtual environment at: /Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/mdp-v01/py313/arthaventure-dividend-cashflow-forecaster
+Installed 49 packages in 283ms

@@ -1,0 +1,90 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "revision": {
+      "maximum": 1000,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "instrument": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Instrument",
+      "type": "string"
+    },
+    "declaration_date": {
+      "title": "Declaration Date",
+      "type": "string"
+    },
+    "ex_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ex Date"
+    },
+    "record_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Record Date"
+    },
+    "payable_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Payable Date"
+    },
+    "amount_per_share": {
+      "gt": 0,
+      "title": "Amount Per Share",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "special": {
+      "default": false,
+      "title": "Special",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "event_id",
+    "revision",
+    "instrument",
+    "declaration_date",
+    "ex_date",
+    "record_date",
+    "payable_date",
+    "amount_per_share",
+    "currency"
+  ],
+  "title": "Dividend",
+  "type": "object"
+}

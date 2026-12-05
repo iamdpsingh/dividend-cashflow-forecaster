@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.local/
+data/private/
+.coverage*
+htmlcov/
+dist/
+.ruff_cache/
+*.egg-info/

@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "start": {
+      "title": "Start",
+      "type": "string"
+    },
+    "months": {
+      "default": 12,
+      "maximum": 24,
+      "minimum": 1,
+      "title": "Months",
+      "type": "integer"
+    },
+    "constant_eligible_shares": {
+      "maxProperties": 200,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$": {
+          "ge": 0,
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 120,
+        "minLength": 1
+      },
+      "title": "Constant Eligible Shares",
+      "type": "object"
+    },
+    "regular_cadence_months": {
+      "maxProperties": 200,
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$": {
+          "type": "integer"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 120,
+        "minLength": 1
+      },
+      "title": "Regular Cadence Months",
+      "type": "object"
+    }
+  },
+  "required": [
+    "start",
+    "constant_eligible_shares",
+    "regular_cadence_months"
+  ],
+  "title": "Options",
+  "type": "object"
+}

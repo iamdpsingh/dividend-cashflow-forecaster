@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "mdp-policy-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "principal": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Principal",
+      "type": "string"
+    },
+    "permitted_sources": {
+      "items": {
+        "maxLength": 120,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+        "type": "string"
+      },
+      "maxItems": 4000,
+      "title": "Permitted Sources",
+      "type": "array"
+    },
+    "permitted_rights": {
+      "items": {
+        "enum": [
+          "synthetic",
+          "licensed"
+        ],
+        "type": "string"
+      },
+      "title": "Permitted Rights",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "principal",
+    "permitted_sources",
+    "permitted_rights"
+  ],
+  "title": "Policy",
+  "type": "object"
+}

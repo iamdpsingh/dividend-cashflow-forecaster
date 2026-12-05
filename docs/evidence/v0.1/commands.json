@@ -1,0 +1,185 @@
+{
+  "gates": [
+    {
+      "label": "format",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "lint",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "format-check",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "py312",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "pytest",
+        "--cov=av_dividend_cashflow_forecaster",
+        "--cov-report=json:.local/coverage.json",
+        "--cov-report=term-missing",
+        "--cov-fail-under=90"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "build",
+      "command": [
+        "uv",
+        "build",
+        "--no-build-isolation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "export",
+      "command": [
+        "uv",
+        "export",
+        "--locked",
+        "--format",
+        "requirements.txt",
+        "--no-emit-project",
+        "--all-groups",
+        "--output-file",
+        ".local/audit-requirements.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "audit",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "pip-audit",
+        "--disable-pip",
+        "--require-hashes",
+        "-r",
+        ".local/audit-requirements.txt",
+        "--format",
+        "json",
+        "--progress-spinner",
+        "off"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "sync313",
+      "command": [
+        "uv",
+        "sync",
+        "--locked",
+        "--python",
+        "3.13"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "py313",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "pytest",
+        "--cov=av_dividend_cashflow_forecaster",
+        "--cov-report=json:.local/coverage313.json",
+        "--cov-fail-under=90"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "isolated_wheel": [
+    {
+      "command": [
+        "uv",
+        "export",
+        "--locked",
+        "--format",
+        "requirements.txt",
+        "--no-emit-project",
+        "--no-dev",
+        "--output-file",
+        ".local/runtime-requirements.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.12",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/mdp-v01/wheels/arthaventure-dividend-cashflow-forecaster"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/mdp-v01/wheels/arthaventure-dividend-cashflow-forecaster/bin/python",
+        "--require-hashes",
+        "-r",
+        ".local/runtime-requirements.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/mdp-v01/wheels/arthaventure-dividend-cashflow-forecaster/bin/python",
+        "--no-deps",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/arthaventure-dividend-cashflow-forecaster/dist/arthaventure_dividend_cashflow_forecaster-0.1.0-py3-none-any.whl"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/mdp-v01/wheels/arthaventure-dividend-cashflow-forecaster/bin/arthaventure-dividend-cashflow-forecaster",
+        "run",
+        "--file",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/arthaventure-dividend-cashflow-forecaster/examples/request.json",
+        "--policy",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/arthaventure-dividend-cashflow-forecaster/examples/policy.json",
+        "--principal",
+        "researcher"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

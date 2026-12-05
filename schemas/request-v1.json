@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "Record": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "published_at": {
+          "title": "Published At",
+          "type": "string"
+        },
+        "captured_at": {
+          "title": "Captured At",
+          "type": "string"
+        },
+        "rights": {
+          "enum": [
+            "synthetic",
+            "licensed",
+            "unknown"
+          ],
+          "title": "Rights",
+          "type": "string"
+        },
+        "archived_publication_proven": {
+          "default": false,
+          "title": "Archived Publication Proven",
+          "type": "boolean"
+        },
+        "payload_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Payload Sha256",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        }
+      },
+      "required": [
+        "source_id",
+        "published_at",
+        "captured_at",
+        "rights",
+        "payload_sha256",
+        "payload"
+      ],
+      "title": "Record",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "mdp-request-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "as_of": {
+      "title": "As Of",
+      "type": "string"
+    },
+    "knowledge_mode": {
+      "default": "SYSTEM_KNOWN",
+      "enum": [
+        "SYSTEM_KNOWN",
+        "PUBLIC_HISTORY"
+      ],
+      "title": "Knowledge Mode",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/Record"
+      },
+      "maxItems": 4000,
+      "minItems": 1,
+      "title": "Records",
+      "type": "array"
+    },
+    "options": {
+      "additionalProperties": true,
+      "title": "Options",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "as_of",
+    "records",
+    "options"
+  ],
+  "title": "Request",
+  "type": "object"
+}
