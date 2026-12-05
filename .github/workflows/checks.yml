@@ -16,6 +16,6 @@ jobs:
       - run: uv run --locked --python ${{ matrix.python }} ruff format --check .
       - run: uv run --locked --python ${{ matrix.python }} pytest --cov=dividend_cashflow_forecaster --cov-report=term-missing --cov-fail-under=90
       - run: uv run --locked --python ${{ matrix.python }} dividend-cashflow-forecaster run --file examples/request.json --policy examples/policy.json --principal researcher
-      - run: uv build --no-build-isolation
+      - run: uv build --python ${{ matrix.python }}
       - run: uv export --locked --format requirements.txt --no-emit-project --all-groups --output-file /tmp/audit-requirements.txt
       - run: uv run --locked --python ${{ matrix.python }} pip-audit --disable-pip --require-hashes -r /tmp/audit-requirements.txt --progress-spinner off
