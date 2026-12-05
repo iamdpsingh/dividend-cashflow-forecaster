@@ -173,6 +173,8 @@ def admitted(request: Request, policy: Policy, principal: str, now: datetime) ->
             continue
         if record.rights not in policy.permitted_rights:
             raise ValueError("Unknown or ungranted data rights")
+        if record.published_at > now:
+            raise ValueError("Publication timestamp is in the future")
         if record.captured_at > now:
             raise ValueError("Capture timestamp is in the future")
         if record.published_at > request.as_of:

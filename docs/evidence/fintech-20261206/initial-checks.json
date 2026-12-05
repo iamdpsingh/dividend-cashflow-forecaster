@@ -1,0 +1,209 @@
+{
+  "status": "FAIL",
+  "project_id": "MDP-07",
+  "checks": [
+    {
+      "check": "format",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "lint",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "format-check",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "tests312",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "pytest",
+        "--cov=dividend_cashflow_forecaster",
+        "--cov-report=term-missing",
+        "--cov-report=json:.local/fintech-coverage312.json",
+        "--cov-fail-under=90"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "cli",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "dividend-cashflow-forecaster",
+        "run",
+        "--file",
+        "examples/request.json",
+        "--policy",
+        "examples/policy.json",
+        "--principal",
+        "researcher"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "build",
+      "command": [
+        "uv",
+        "build",
+        "--no-build-isolation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "export",
+      "command": [
+        "uv",
+        "export",
+        "--locked",
+        "--format",
+        "requirements.txt",
+        "--all-groups",
+        "--no-emit-project",
+        "--output-file",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-07-requirements.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "audit",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "pip-audit",
+        "--disable-pip",
+        "--require-hashes",
+        "-r",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-07-requirements.txt",
+        "--progress-spinner",
+        "off"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "sync313",
+      "command": [
+        "uv",
+        "sync",
+        "--locked",
+        "--python",
+        "3.13"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "tests313",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "pytest",
+        "--cov=dividend_cashflow_forecaster",
+        "--cov-report=term-missing",
+        "--cov-report=json:.local/fintech-coverage313.json",
+        "--cov-fail-under=90"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "wheel-env",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.12",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-07-wheel"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "wheel-install",
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-07-wheel/bin/python",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/dividend-cashflow-forecaster/dist/arthaventure_dividend_cashflow_forecaster-0.1.0-py3-none-any.whl"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "wheel-independent",
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-07-wheel/bin/python",
+        "-c",
+        "import importlib,json,sys; from pathlib import Path; p=Path(sys.argv[1]); m=importlib.import_module(sys.argv[2]+\".boundary\"); r=m.execute(json.loads((p/\"examples/request.json\").read_text()),json.loads((p/\"examples/policy.json\").read_text()),\"researcher\"); assert r[\"data\"]; print(r[\"project_id\"],r[\"output_sha256\"])",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/dividend-cashflow-forecaster",
+        "dividend_cashflow_forecaster"
+      ],
+      "cwd": "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206",
+      "exit_code": 1
+    },
+    {
+      "check": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_files": {
+    "src/dividend_cashflow_forecaster/__init__.py": "c7c6d7096a5b35d9739c2e88193ecf04deb0738cf302c1a6428997139534f1de",
+    "src/dividend_cashflow_forecaster/__main__.py": "6da65ed907d18687243347385da8631199efc3450a9b5628b03ddfb3647978a7",
+    "src/dividend_cashflow_forecaster/boundary.py": "c3e225792b69c6b982436e6f08b8683cceeb65e3857270ae36ed6d6a2e60fd6e",
+    "src/dividend_cashflow_forecaster/engine.py": "01bee7d3ac0a32f175f18b4b5a90734006a44b82f92c4f9bce2e165c5cad52bd",
+    "src/dividend_cashflow_forecaster/workspace.py": "9279dccdc98dfdb0545f4b8cc510002137e632d48fb16d4af39d522d9f451afe",
+    "tests/conftest.py": "51343b85578d8f51a88f920463f217d9d82d712767f43bbf02d7e7047c8cd17e",
+    "tests/test_boundary.py": "6f512717e24640d1f8306c707b7b9da971c81723d7b50b18efbf820304dd1ef3",
+    "tests/test_engine.py": "27989a8706c1d5f2e8e0191b83c0f7fa4ae4835814f0aabe62fab4040754af57",
+    "tests/test_workspace.py": "36067a043d023c0b8aa55ce2930812afde1bf6be10ec84781d3bdc7a20a37e67",
+    "schemas/options-v1.json": "2f66edc6ac9e4140985943664e3ca702f730ebb1b730ff42c58b80a8faa7318f",
+    "schemas/payload-v1.json": "099f27cbbb7f7a1c30f3118f5746f2bf7a6e7743f5a94c810d5aa20bc9ee67fb",
+    "schemas/policy-v1.json": "d7d649742f2817cdb6c7baf23fed8885dc9e102ad12fdfe90a3500237cca9f7c",
+    "schemas/request-v1.json": "f59cb9f8489ac257c898c73e90c3895fc674a51b79bd0dae02e650aeffbc6f65",
+    "schemas/result-v1.json": "97a57e593fca4a42ac0fa747a30111cc9a0b29e09554465e38ef97d72d5e6349",
+    "examples/MANIFEST.json": "4fa18d45bc83515a0ffb3c7419b1ffcba054a33c044ce294a4855d27bfa69839",
+    "examples/policy.json": "56743850bc8557b56aa98fcc09c9331c623d603663240f88cc93b7966df50700",
+    "examples/request.json": "ad2870dc48d178d0c71c9288cc58aa4ea2ba74689584f22c2956b87102501940",
+    "examples/workspace-policy.json": "e47ffb37bdf909e92e7e66e1c3d3d2d1b7d74357cc74c0fb8d7f93a98e898fca",
+    ".github/workflows/checks.yml": "a2fb2f9aacb7fb0cda84999dd431cc1ea534f5139ce8cc6db954a9c1b94ba8a3",
+    "pyproject.toml": "56b67e06f512301e2f1d95a37f1249763f0b45c366d98c3f4d982d7b52726083",
+    "uv.lock": "24e964274f1e8882e7ab528e6005fdf6f27a1a5bd67d27199eb121f25c99c6f4"
+  },
+  "source_tree_sha256": "34dcce6507d4ea8ecfbc670aa302985aaa6ce5909fbe48095a6db9a8922d80b6",
+  "coverage_py312": 93.09791332263242,
+  "coverage_py313": 93.09791332263242
+}

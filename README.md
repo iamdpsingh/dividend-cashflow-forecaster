@@ -56,3 +56,7 @@ Maintained by **Dhruv Pratap Singh**. [GitHub](https://github.com/iamdpsingh) ·
 ## Neutral standalone identity
 
 The repository, installable distribution, CLI and Python module use neutral names. Original v0.1 verification remains historical at its tested source; [rename/publication evidence](docs/PUBLICATION.md) records the rechecked identity and packaging migration. Other platforms are optional consumers, not a naming or runtime prerequisite.
+
+## Durable private runs
+
+Formal platform component **90**; alias MDP-07. [Workspace guide](docs/WORKSPACE.md) covers private run history, actor-bound idempotency, integrity verification, retention/purge and signed backup/restore. [Current acceptance and remaining work](docs/FINTECH_ACCEPTANCE.md) distinguishes passing local checks from full-product qualification.

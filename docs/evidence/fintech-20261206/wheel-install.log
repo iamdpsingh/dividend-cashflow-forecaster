@@ -1,0 +1,13 @@
+Using Python 3.12.12 environment at: /Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-07-new-wheel
+Resolved 6 packages in 2ms
+Prepared 1 package in 2ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 6 packages in 35ms
+ + annotated-types==0.8.0
+ + dividend-cashflow-forecaster==0.1.0 (from file:///Volumes/Work/Data%20Engineer%20Projects/YANTRIKA/dividend-cashflow-forecaster/dist/dividend_cashflow_forecaster-0.1.0-py3-none-any.whl)
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5

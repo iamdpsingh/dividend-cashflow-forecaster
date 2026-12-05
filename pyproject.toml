@@ -19,6 +19,7 @@ LinkedIn = "https://in.linkedin.com/in/dhruvpratapsingh30"
 Portfolio = "https://iamdpsingh.vercel.app/"
 
 [project.scripts]
+dividend-cashflow-forecaster-workspace = "dividend_cashflow_forecaster.workspace:main"
 dividend-cashflow-forecaster = "dividend_cashflow_forecaster.boundary:main"
 
 [dependency-groups]

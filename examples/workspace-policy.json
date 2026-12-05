@@ -1,0 +1,24 @@
+{
+  "schema_version": "fintech-workspace-policy-v1",
+  "core_policy": {
+    "schema_version": "mdp-policy-v1",
+    "principal": "researcher",
+    "permitted_sources": [
+      "synthetic-1"
+    ],
+    "permitted_rights": [
+      "synthetic"
+    ]
+  },
+  "permissions": [
+    "run",
+    "read",
+    "export",
+    "backup",
+    "restore",
+    "purge"
+  ],
+  "retention_days": 30,
+  "rights_basis": "project_owned_synthetic",
+  "max_storage_bytes": 64000000
+}
