@@ -1,0 +1,15 @@
+.........................................                                [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.12-final-0 _______________
+
+Name                                           Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------------
+src/dividend_cashflow_forecaster/__init__.py       1      0   100%
+src/dividend_cashflow_forecaster/__main__.py       2      2     0%   1-3
+src/dividend_cashflow_forecaster/boundary.py     182      6    97%   33-34, 47, 56, 81, 278
+src/dividend_cashflow_forecaster/engine.py       104      8    92%   33, 52, 73, 79, 86, 88, 97, 109
+----------------------------------------------------------------------------
+TOTAL                                            289     16    94%
+Coverage JSON written to file .local/rename-coverage312.json
+Required test coverage of 90% reached. Total coverage: 94.46%
+41 passed in 1.18s

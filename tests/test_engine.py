@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from av_dividend_cashflow_forecaster.boundary import digest, execute
+from dividend_cashflow_forecaster.boundary import digest, execute
 
 
 def calculate(sample, policy):

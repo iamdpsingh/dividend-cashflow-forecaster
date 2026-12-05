@@ -14,8 +14,8 @@ jobs:
       - run: uv sync --locked --python ${{ matrix.python }}
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
-      - run: uv run --locked pytest --cov=av_dividend_cashflow_forecaster --cov-report=term-missing --cov-fail-under=90
-      - run: uv run --locked arthaventure-dividend-cashflow-forecaster run --file examples/request.json --policy examples/policy.json --principal researcher
+      - run: uv run --locked pytest --cov=dividend_cashflow_forecaster --cov-report=term-missing --cov-fail-under=90
+      - run: uv run --locked dividend-cashflow-forecaster run --file examples/request.json --policy examples/policy.json --principal researcher
       - run: uv build --no-build-isolation
       - run: uv export --locked --format requirements.txt --no-emit-project --all-groups --output-file /tmp/audit-requirements.txt
       - run: uv run --locked pip-audit --disable-pip --require-hashes -r /tmp/audit-requirements.txt --progress-spinner off

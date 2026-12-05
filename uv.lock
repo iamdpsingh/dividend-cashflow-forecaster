@@ -12,7 +12,7 @@ wheels = [
 ]
 
 [[package]]
-name = "arthaventure-dividend-cashflow-forecaster"
+name = "dividend-cashflow-forecaster"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

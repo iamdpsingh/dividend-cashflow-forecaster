@@ -1,3 +1,5 @@
+> Historical v0.1 evidence at the original source commit. See [current neutral-name/publication checks](PUBLICATION.md) for the migrated package, CLI, paths and source pins.
+
 # MDP-07 offline research core v0.1 verification
 
 Date: 2026-12-05, Asia/Kolkata. Full project status: IN PROGRESS. This packet qualifies the first offline core only.

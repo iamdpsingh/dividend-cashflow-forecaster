@@ -1,0 +1,254 @@
+{
+  "gates": [
+    {
+      "command": [
+        "uv",
+        "lock"
+      ],
+      "label": "lock",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "sync",
+        "--locked",
+        "--reinstall",
+        "--python",
+        "3.12"
+      ],
+      "label": "sync312",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "."
+      ],
+      "label": "format",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "check",
+        "."
+      ],
+      "label": "lint",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "label": "format-check",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "pytest",
+        "--cov=dividend_cashflow_forecaster",
+        "--cov-report=json:.local/rename-coverage312.json",
+        "--cov-report=term-missing",
+        "--cov-fail-under=90"
+      ],
+      "label": "py312",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "build",
+        "--no-build-isolation"
+      ],
+      "label": "build",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "dividend-cashflow-forecaster",
+        "schema",
+        "--kind",
+        "request"
+      ],
+      "label": "schema-request",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "dividend-cashflow-forecaster",
+        "schema",
+        "--kind",
+        "result"
+      ],
+      "label": "schema-result",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "dividend-cashflow-forecaster",
+        "schema",
+        "--kind",
+        "policy"
+      ],
+      "label": "schema-policy",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "dividend-cashflow-forecaster",
+        "schema",
+        "--kind",
+        "payload"
+      ],
+      "label": "schema-payload",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "dividend-cashflow-forecaster",
+        "schema",
+        "--kind",
+        "options"
+      ],
+      "label": "schema-options",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "dividend-cashflow-forecaster",
+        "run",
+        "--file",
+        "examples/request.json",
+        "--policy",
+        "examples/policy.json",
+        "--principal",
+        "researcher"
+      ],
+      "label": "cli",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "sync",
+        "--locked",
+        "--python",
+        "3.13"
+      ],
+      "label": "sync313",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "pytest",
+        "--cov=dividend_cashflow_forecaster",
+        "--cov-report=json:.local/rename-coverage313.json",
+        "--cov-fail-under=90"
+      ],
+      "label": "py313",
+      "exit_code": 0
+    }
+  ],
+  "wheel": [
+    {
+      "command": [
+        "uv",
+        "export",
+        "--locked",
+        "--format",
+        "requirements.txt",
+        "--no-emit-project",
+        "--no-dev",
+        "--output-file",
+        ".local/neutral-runtime-requirements.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.12",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/standalone-publication-20261205/wheels/dividend-cashflow-forecaster"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/standalone-publication-20261205/wheels/dividend-cashflow-forecaster/bin/python",
+        "--require-hashes",
+        "-r",
+        ".local/neutral-runtime-requirements.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/standalone-publication-20261205/wheels/dividend-cashflow-forecaster/bin/python",
+        "--no-deps",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/dividend-cashflow-forecaster/dist/dividend_cashflow_forecaster-0.1.0-py3-none-any.whl"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/standalone-publication-20261205/wheels/dividend-cashflow-forecaster/bin/dividend-cashflow-forecaster",
+        "run",
+        "--file",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/dividend-cashflow-forecaster/examples/request.json",
+        "--policy",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/dividend-cashflow-forecaster/examples/policy.json",
+        "--principal",
+        "researcher"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

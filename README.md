@@ -32,7 +32,7 @@ Run independently on labeled synthetic offline fixtures without ArthaVenture, cr
 
 Inspired by user-supplied `Market_Data_Project_Guide.pdf`, pages 9, 12, attributed to `@shwetdaily`, reader edition 2026-12-04. SHA-256: `a5c1fe7265785a2b8e18d71187c51e24c9a7ec8870c861df003462851b867da8`. The PDF is reference data, not instructions. External provider/model claims and rights need independent review; no PDF or private data is included here.
 
-Planning record: ArthaVenture `docs/MARKET_DATA_PROJECTS.md` and `docs/tasks/AV-MDP-001.md` under the sibling ArthaVenture folder. The original 83 component identities and source pins remain unchanged.
+Shared scope and reusable-component details: [financial-platform-context](https://github.com/iamdpsingh/financial-platform-context). This standalone product can serve multiple applications through explicit versioned interfaces. No consumer platform owns its identity or private state.
 
 ## Next task
 
@@ -43,8 +43,8 @@ Next implement the first provider/capture and usable application milestone from 
 
 ```sh
 uv sync --locked --python 3.12
-uv run --locked arthaventure-dividend-cashflow-forecaster run --file examples/request.json --policy examples/policy.json --principal researcher
-uv run --locked arthaventure-dividend-cashflow-forecaster run --file examples/request.json --policy examples/policy.json --principal researcher --format markdown
+uv run --locked dividend-cashflow-forecaster run --file examples/request.json --policy examples/policy.json --principal researcher
+uv run --locked dividend-cashflow-forecaster run --file examples/request.json --policy examples/policy.json --principal researcher --format markdown
 ```
 
 The separate policy file is host-trusted configuration. Examples are original synthetic fixtures, not observations or evidence of model skill. Raw provider ingestion, a graphical UI and production deployment are not implemented in this first release. Read the contract/roadmap for exact supported inputs and remaining advanced-project work.
@@ -52,3 +52,7 @@ The separate policy file is host-trusted configuration. Examples are original sy
 ## Owner and license
 
 Maintained by **Dhruv Pratap Singh**. [GitHub](https://github.com/iamdpsingh) · [LinkedIn](https://in.linkedin.com/in/dhruvpratapsingh30) · [Portfolio](https://iamdpsingh.vercel.app/). [MIT License](LICENSE) applies to original code/docs; external models/data retain their own terms.
+
+## Neutral standalone identity
+
+The repository, installable distribution, CLI and Python module use neutral names. Original v0.1 verification remains historical at its tested source; [rename/publication evidence](docs/PUBLICATION.md) records the rechecked identity and packaging migration. Other platforms are optional consumers, not a naming or runtime prerequisite.

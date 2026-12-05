@@ -1,0 +1,21 @@
+{
+  ".github/workflows/checks.yml": "a2fb2f9aacb7fb0cda84999dd431cc1ea534f5139ce8cc6db954a9c1b94ba8a3",
+  ".python-version": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+  "examples/MANIFEST.json": "4fa18d45bc83515a0ffb3c7419b1ffcba054a33c044ce294a4855d27bfa69839",
+  "examples/policy.json": "56743850bc8557b56aa98fcc09c9331c623d603663240f88cc93b7966df50700",
+  "examples/request.json": "ad2870dc48d178d0c71c9288cc58aa4ea2ba74689584f22c2956b87102501940",
+  "pyproject.toml": "0e9b361ad5b6f49a573898eb77397b4a6e4400bf2456c5dfda8217c3e9072b3b",
+  "schemas/options-v1.json": "2f66edc6ac9e4140985943664e3ca702f730ebb1b730ff42c58b80a8faa7318f",
+  "schemas/payload-v1.json": "099f27cbbb7f7a1c30f3118f5746f2bf7a6e7743f5a94c810d5aa20bc9ee67fb",
+  "schemas/policy-v1.json": "d7d649742f2817cdb6c7baf23fed8885dc9e102ad12fdfe90a3500237cca9f7c",
+  "schemas/request-v1.json": "f59cb9f8489ac257c898c73e90c3895fc674a51b79bd0dae02e650aeffbc6f65",
+  "schemas/result-v1.json": "97a57e593fca4a42ac0fa747a30111cc9a0b29e09554465e38ef97d72d5e6349",
+  "src/dividend_cashflow_forecaster/__init__.py": "c7c6d7096a5b35d9739c2e88193ecf04deb0738cf302c1a6428997139534f1de",
+  "src/dividend_cashflow_forecaster/__main__.py": "6da65ed907d18687243347385da8631199efc3450a9b5628b03ddfb3647978a7",
+  "src/dividend_cashflow_forecaster/boundary.py": "fe19ea2ed528286bc997575a868fdcfbc5b510b4ce5e0aa030c0cbf87c82e193",
+  "src/dividend_cashflow_forecaster/engine.py": "01bee7d3ac0a32f175f18b4b5a90734006a44b82f92c4f9bce2e165c5cad52bd",
+  "tests/conftest.py": "51343b85578d8f51a88f920463f217d9d82d712767f43bbf02d7e7047c8cd17e",
+  "tests/test_boundary.py": "6f512717e24640d1f8306c707b7b9da971c81723d7b50b18efbf820304dd1ef3",
+  "tests/test_engine.py": "27989a8706c1d5f2e8e0191b83c0f7fa4ae4835814f0aabe62fab4040754af57",
+  "uv.lock": "24e964274f1e8882e7ab528e6005fdf6f27a1a5bd67d27199eb121f25c99c6f4"
+}
