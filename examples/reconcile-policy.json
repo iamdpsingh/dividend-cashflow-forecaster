@@ -1,0 +1,11 @@
+{
+  "schema_version": "mdp-policy-v1",
+  "principal": "researcher",
+  "permitted_sources": [
+    "synthetic-1",
+    "cash-1"
+  ],
+  "permitted_rights": [
+    "synthetic"
+  ]
+}
