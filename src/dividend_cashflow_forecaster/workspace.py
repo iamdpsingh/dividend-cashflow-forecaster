@@ -11,6 +11,7 @@ import json
 import os
 import secrets
 import sqlite3
+import tempfile
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -77,6 +78,36 @@ def write_private(path, data):
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
     with os.fdopen(fd, "w", encoding="utf-8") as handle:
         handle.write(data)
+
+
+def snapshot_hash(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+@contextmanager
+def verified_snapshot(snapshot, expected, limit, root):
+    # Copy only the main database. Untrusted WAL and journal sidecars never enter SQLite.
+    with tempfile.TemporaryDirectory(dir=root, prefix=".restore-") as folder:
+        staged = Path(folder) / "runs.sqlite"
+        checksum = hashlib.sha256()
+        total = 0
+        with snapshot.open("rb") as source, staged.open("xb") as target:
+            while block := source.read(256 * 1024):
+                total += len(block)
+                if total > limit:
+                    raise ValueError("Backup storage budget exceeded")
+                checksum.update(block)
+                target.write(block)
+        if checksum.hexdigest() != expected:
+            raise ValueError("Backup hash verification failed")
+        db = sqlite3.connect(staged.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
+        try:
+            db.execute("PRAGMA trusted_schema=OFF")
+            db.row_factory = sqlite3.Row
+            yield db
+        finally:
+            db.close()
 
 
 class Workspace:
@@ -493,7 +524,7 @@ class Workspace:
             "project_id": PROJECT_ID,
             "policy_sha256": self.policy_sha256,
             "key_sha256": hashlib.sha256(self.key).hexdigest(),
-            "db_sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+            "db_sha256": snapshot_hash(snapshot),
             "checkpoint": checkpoint,
             "created_at": stamp(self.clock()),
         }
@@ -514,6 +545,8 @@ class Workspace:
         manifest_path = source_root / "manifest.json"
         if any(p.is_symlink() for p in [source_root, snapshot, manifest_path]):
             raise ValueError("Backup symlink rejected")
+        if not snapshot.is_file() or not manifest_path.is_file():
+            raise ValueError("Regular backup files required")
         if snapshot.stat().st_size > self.policy.max_storage_bytes:
             raise ValueError("Backup storage budget exceeded")
         manifest = read_json(str(manifest_path))
@@ -523,13 +556,12 @@ class Workspace:
             or manifest.get("project_id") != PROJECT_ID
             or manifest.get("policy_sha256") != self.policy_sha256
             or manifest.get("key_sha256") != hashlib.sha256(self.key).hexdigest()
-            or manifest.get("db_sha256") != hashlib.sha256(snapshot.read_bytes()).hexdigest()
             or not hmac.compare_digest(claimed, signature(self.key, "backup", manifest))
         ):
             raise ValueError("Backup manifest/key/policy/hash verification failed")
-        source = sqlite3.connect(snapshot.resolve().as_uri() + "?mode=ro", uri=True)
-        source.row_factory = sqlite3.Row
-        try:
+        with verified_snapshot(
+            snapshot, manifest["db_sha256"], self.policy.max_storage_bytes, self.root
+        ) as source:
             self.check_schema(source)
             if (
                 source.execute("PRAGMA integrity_check").fetchone()[0] != "ok"
@@ -554,8 +586,6 @@ class Workspace:
                     },
                 )
                 restored = self.verify_store(live)
-        finally:
-            source.close()
         return {"restored": True, "checkpoint": restored}
 
 

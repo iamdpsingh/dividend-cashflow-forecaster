@@ -275,3 +275,37 @@ def test_policy_symlink_denied_after_open(setup, tmp_path):
     policy.symlink_to(moved)
     with pytest.raises(ValueError):
         workspace.list(actor)
+
+
+def test_restore_reads_verified_copy_even_if_backup_replaced(setup, tmp_path, monkeypatch):
+    workspace, raw, actor, _ = setup
+    expected = workspace.run(raw, actor, "original")
+    backup = tmp_path / "external"
+    workspace.backup(actor, backup)
+    original_connect = sqlite3.connect
+    replaced = []
+
+    def swap_at_open(path, *args, **kwargs):
+        if "mode=ro" in str(path):
+            (backup / "runs.sqlite").write_bytes(b"replaced")
+            replaced.append(True)
+        return original_connect(path, *args, **kwargs)
+
+    monkeypatch.setattr(sqlite3, "connect", swap_at_open)
+    workspace.restore(actor, backup, acknowledge_rollback=True)
+    assert replaced
+    assert workspace.run(raw, actor, "original") == expected
+    assert not list(workspace.root.glob(".restore-*"))
+
+
+def test_restore_preserves_state_on_duplicate_manifest(setup, tmp_path):
+    workspace, raw, actor, _ = setup
+    expected = workspace.run(raw, actor, "original")
+    backup = tmp_path / "external"
+    workspace.backup(actor, backup)
+    path = backup / "manifest.json"
+    path.write_text('{"project_id":"wrong",' + path.read_text()[1:])
+    with pytest.raises(ValueError):
+        workspace.restore(actor, backup, acknowledge_rollback=True)
+    assert workspace.run(raw, actor, "original") == expected
+    assert not list(workspace.root.glob(".restore-*"))
