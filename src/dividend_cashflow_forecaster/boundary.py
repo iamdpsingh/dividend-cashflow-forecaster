@@ -8,7 +8,7 @@ import json
 import re
 import sys
 from datetime import UTC, date, datetime
-from decimal import Decimal, InvalidOperation, localcontext
+from decimal import Context, Decimal, InvalidOperation, localcontext
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -36,7 +36,7 @@ def decimal_value(value: Any) -> Decimal:
         not result.is_finite()
         or len(result.as_tuple().digits) > 34
         or abs(result.as_tuple().exponent) > 18
-        or abs(result) > Decimal("1e18")
+        or result.copy_abs() > Decimal("1e18")
     ):
         raise ValueError("Decimal outside precision/range contract")
     return result
@@ -204,8 +204,7 @@ def execute(raw: dict, policy_raw: dict, principal: str, *, now: datetime | None
     if clock.tzinfo is None or clock.utcoffset().total_seconds() != 0:
         raise ValueError("UTC clock required")
     records = admitted(request, policy, principal, clock)
-    with localcontext() as ctx:
-        ctx.prec = 60
+    with localcontext(Context(prec=60)):
         data, warnings = analyze(records, request.options, request.as_of)
     result = serial(data)
     input_hash, policy_hash = digest(raw), digest(policy_raw)
