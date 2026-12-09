@@ -11,6 +11,7 @@ import json
 import os
 import secrets
 import sqlite3
+import tempfile
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -27,6 +28,7 @@ from .boundary import (
     canonical,
     digest,
     execute,
+    read_json,
     serial,
 )
 from .engine import PROJECT_ID
@@ -78,6 +80,36 @@ def write_private(path, data):
         handle.write(data)
 
 
+def snapshot_hash(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+@contextmanager
+def verified_snapshot(snapshot, expected, limit, root):
+    # Copy only the main database. Untrusted WAL and journal sidecars never enter SQLite.
+    with tempfile.TemporaryDirectory(dir=root, prefix=".restore-") as folder:
+        staged = Path(folder) / "runs.sqlite"
+        checksum = hashlib.sha256()
+        total = 0
+        with snapshot.open("rb") as source, staged.open("xb") as target:
+            while block := source.read(256 * 1024):
+                total += len(block)
+                if total > limit:
+                    raise ValueError("Backup storage budget exceeded")
+                checksum.update(block)
+                target.write(block)
+        if checksum.hexdigest() != expected:
+            raise ValueError("Backup hash verification failed")
+        db = sqlite3.connect(staged.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
+        try:
+            db.execute("PRAGMA trusted_schema=OFF")
+            db.row_factory = sqlite3.Row
+            yield db
+        finally:
+            db.close()
+
+
 class Workspace:
     def __init__(self, root, *, clock=None):
         self.root = Path(root)
@@ -89,20 +121,23 @@ class Workspace:
             self.root / "identity.json",
             self.root / "runs.sqlite",
         ]:
-            if file.is_symlink() or not file.exists():
+            if file.is_symlink() or not (file.is_dir() if file == self.root else file.is_file()):
                 raise ValueError("Missing workspace file or symlink rejected")
             if file.stat().st_mode & 0o077:
                 raise ValueError("Workspace files must be private")
         if self.root.stat().st_mode & 0o077:
             raise ValueError("Workspace directory must be private (0700)")
+        if (self.root / "audit.key").stat().st_size != 64:
+            raise ValueError("Invalid workspace audit key size")
         self.key = bytes.fromhex((self.root / "audit.key").read_text())
         if len(self.key) != 32:
             raise ValueError("Invalid workspace audit key")
-        policy_raw = json.loads((self.root / "policy.json").read_text())
+        policy_raw = read_json(str(self.root / "policy.json"))
         self.policy = WorkspacePolicy.model_validate(policy_raw)
         self.policy_raw = policy_raw
         self.policy_sha256 = digest(policy_raw)
-        identity = json.loads((self.root / "identity.json").read_text())
+        identity = read_json(str(self.root / "identity.json"))
+        self.identity_sha256 = digest(identity)
         claimed = identity.pop("signature")
         if (
             identity.get("schema_version") != "fintech-workspace-v1"
@@ -153,12 +188,19 @@ class Workspace:
             or permission not in self.policy.permissions
         ):
             raise ValueError("Workspace permission denied")
-        # Always re-check protected policy bytes before returning a cached result.
+        # Reopen metadata only. No SQLite connection or write precedes authorization.
+        try:
+            current = Workspace(self.root, clock=self.clock)
+        except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
+            raise ValueError("Workspace identity or policy changed") from exc
         if (
-            self.root.is_symlink()
-            or digest(json.loads((self.root / "policy.json").read_text())) != self.policy_sha256
+            not hmac.compare_digest(current.key, self.key)
+            or current.policy_sha256 != self.policy_sha256
+            or current.policy != self.policy
+            or current.policy_raw != self.policy_raw
+            or current.identity_sha256 != self.identity_sha256
         ):
-            raise ValueError("Workspace policy changed outside a versioned migration")
+            raise ValueError("Workspace identity or policy changed")
 
     @contextmanager
     def connect(self, *, write=False):
@@ -482,7 +524,7 @@ class Workspace:
             "project_id": PROJECT_ID,
             "policy_sha256": self.policy_sha256,
             "key_sha256": hashlib.sha256(self.key).hexdigest(),
-            "db_sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+            "db_sha256": snapshot_hash(snapshot),
             "checkpoint": checkpoint,
             "created_at": stamp(self.clock()),
         }
@@ -503,22 +545,23 @@ class Workspace:
         manifest_path = source_root / "manifest.json"
         if any(p.is_symlink() for p in [source_root, snapshot, manifest_path]):
             raise ValueError("Backup symlink rejected")
+        if not snapshot.is_file() or not manifest_path.is_file():
+            raise ValueError("Regular backup files required")
         if snapshot.stat().st_size > self.policy.max_storage_bytes:
             raise ValueError("Backup storage budget exceeded")
-        manifest = json.loads(manifest_path.read_text())
+        manifest = read_json(str(manifest_path))
         claimed = manifest.pop("signature")
         if (
             manifest.get("schema_version") != "fintech-workspace-backup-v1"
             or manifest.get("project_id") != PROJECT_ID
             or manifest.get("policy_sha256") != self.policy_sha256
             or manifest.get("key_sha256") != hashlib.sha256(self.key).hexdigest()
-            or manifest.get("db_sha256") != hashlib.sha256(snapshot.read_bytes()).hexdigest()
             or not hmac.compare_digest(claimed, signature(self.key, "backup", manifest))
         ):
             raise ValueError("Backup manifest/key/policy/hash verification failed")
-        source = sqlite3.connect(snapshot.resolve().as_uri() + "?mode=ro", uri=True)
-        source.row_factory = sqlite3.Row
-        try:
+        with verified_snapshot(
+            snapshot, manifest["db_sha256"], self.policy.max_storage_bytes, self.root
+        ) as source:
             self.check_schema(source)
             if (
                 source.execute("PRAGMA integrity_check").fetchone()[0] != "ok"
@@ -543,8 +586,6 @@ class Workspace:
                     },
                 )
                 restored = self.verify_store(live)
-        finally:
-            source.close()
         return {"restored": True, "checkpoint": restored}
 
 
