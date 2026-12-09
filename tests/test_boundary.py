@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 from datetime import UTC, datetime, timedelta
+from decimal import ROUND_UP, Inexact, localcontext
 from pathlib import Path
 
 import pytest
@@ -300,3 +301,22 @@ def test_committed_schemas_match_runtime_contract():
     }
     for kind, schema in expected.items():
         assert json.loads((ROOT / "schemas" / f"{kind}-v1.json").read_text()) == schema
+
+
+@pytest.mark.parametrize("sign", ["", "-"])
+def test_decimal_limit_is_exact(sign):
+    with localcontext() as caller:
+        caller.prec = 6
+        assert decimal_value(sign + "1000000000000000000") == int(sign + "1000000000000000000")
+        with pytest.raises(ValueError, match="precision/range"):
+            decimal_value(sign + "1000000000000000000.000000000000001")
+
+
+def test_decimal_context_isolation(sample, policy):
+    expected = run(sample, policy)
+    with localcontext() as caller:
+        caller.prec = 6
+        caller.rounding = ROUND_UP
+        caller.traps[Inexact] = True
+        assert run(sample, policy) == expected
+        assert caller.prec == 6 and caller.traps[Inexact]
