@@ -35,3 +35,10 @@ This is local trusted-host research tooling. The operator controls CLI principal
 ## Verification
 
 See [current release evidence](FINTECH_ACCEPTANCE.md). Functional tests cover reopen/idempotency, actor denial, signed policy mutation, result/metadata/audit tampering, missing/symlink databases, expiry/purge, quota failure and corrupt-backup recovery. The README's broader domain and full standalone requirements remain required.
+
+
+## Revalidating an open workspace
+
+Every protected action must still match the signed workspace identity, private file modes, key and policy at open time. This includes cached runs and backups. Changes to nested permission lists are rejected even though Python allows those lists to be mutated. A policy document with repeated keys is ambiguous and must be rejected.
+
+If authorization fails, stop using that handle. Inspect ownership and private permissions (0700 directory, 0600 files), check the original key and signed identity against trusted operator records, then reopen. Never regenerate a missing key to access old data. Run `uv run --locked pytest tests/test_workspace.py` with synthetic fixtures to exercise denial and recovery. These checks assume a trusted local operator and cannot prevent a hostile process racing filesystem operations.

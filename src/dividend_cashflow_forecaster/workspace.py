@@ -27,6 +27,7 @@ from .boundary import (
     canonical,
     digest,
     execute,
+    read_json,
     serial,
 )
 from .engine import PROJECT_ID
@@ -89,20 +90,23 @@ class Workspace:
             self.root / "identity.json",
             self.root / "runs.sqlite",
         ]:
-            if file.is_symlink() or not file.exists():
+            if file.is_symlink() or not (file.is_dir() if file == self.root else file.is_file()):
                 raise ValueError("Missing workspace file or symlink rejected")
             if file.stat().st_mode & 0o077:
                 raise ValueError("Workspace files must be private")
         if self.root.stat().st_mode & 0o077:
             raise ValueError("Workspace directory must be private (0700)")
+        if (self.root / "audit.key").stat().st_size != 64:
+            raise ValueError("Invalid workspace audit key size")
         self.key = bytes.fromhex((self.root / "audit.key").read_text())
         if len(self.key) != 32:
             raise ValueError("Invalid workspace audit key")
-        policy_raw = json.loads((self.root / "policy.json").read_text())
+        policy_raw = read_json(str(self.root / "policy.json"))
         self.policy = WorkspacePolicy.model_validate(policy_raw)
         self.policy_raw = policy_raw
         self.policy_sha256 = digest(policy_raw)
-        identity = json.loads((self.root / "identity.json").read_text())
+        identity = read_json(str(self.root / "identity.json"))
+        self.identity_sha256 = digest(identity)
         claimed = identity.pop("signature")
         if (
             identity.get("schema_version") != "fintech-workspace-v1"
@@ -153,12 +157,19 @@ class Workspace:
             or permission not in self.policy.permissions
         ):
             raise ValueError("Workspace permission denied")
-        # Always re-check protected policy bytes before returning a cached result.
+        # Reopen metadata only. No SQLite connection or write precedes authorization.
+        try:
+            current = Workspace(self.root, clock=self.clock)
+        except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
+            raise ValueError("Workspace identity or policy changed") from exc
         if (
-            self.root.is_symlink()
-            or digest(json.loads((self.root / "policy.json").read_text())) != self.policy_sha256
+            not hmac.compare_digest(current.key, self.key)
+            or current.policy_sha256 != self.policy_sha256
+            or current.policy != self.policy
+            or current.policy_raw != self.policy_raw
+            or current.identity_sha256 != self.identity_sha256
         ):
-            raise ValueError("Workspace policy changed outside a versioned migration")
+            raise ValueError("Workspace identity or policy changed")
 
     @contextmanager
     def connect(self, *, write=False):
@@ -505,7 +516,7 @@ class Workspace:
             raise ValueError("Backup symlink rejected")
         if snapshot.stat().st_size > self.policy.max_storage_bytes:
             raise ValueError("Backup storage budget exceeded")
-        manifest = json.loads(manifest_path.read_text())
+        manifest = read_json(str(manifest_path))
         claimed = manifest.pop("signature")
         if (
             manifest.get("schema_version") != "fintech-workspace-backup-v1"
