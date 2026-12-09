@@ -60,3 +60,15 @@ The repository, installable distribution, CLI and Python module use neutral name
 ## Durable private runs
 
 Formal platform component **90**; alias MDP-07. [Workspace guide](docs/WORKSPACE.md) covers private run history, actor-bound idempotency, integrity verification, retention/purge and signed backup/restore. [Current acceptance and remaining work](docs/FINTECH_ACCEPTANCE.md) distinguishes passing local checks from full-product qualification.
+
+## Reconcile forecast income with observed cash
+
+```sh
+uv run --locked python -m dividend_cashflow_forecaster.reconcile --forecast examples/reconcile-forecast.json --cash examples/reconcile-cash.json --policy examples/reconcile-policy.json --principal researcher
+```
+
+Freeze the forecast and its cutoff before collecting cash receipts. Supply a later system-known receipt request with empty options. Each source payload identifies the payment, matched declaration event, instrument, currency, payment date and gross amount. Use one account, original currency, and reviewed gross credits before withholding or currency conversion. Match an event ID only after validating the broker statement and declaration. Receipt dates must be available by publication and capture. A payment on the forecast cutoff day or earlier cannot be a later outcome because the source carries a date without a time.
+
+Duplicate receipts with the same payment ID and content contribute once. Conflicting duplicates fail. Only declared events are matched. Estimated rows, unmatched payments and unavailable amounts are counted or listed separately. A missing receipt is unknown. Partial observed payments produce a difference labeled against observed cash only. The CLI does not mutate any portfolio ledger. The example reproduces an exact USD 91 match against synthetic data.
+
+Restatements, reversals, withholding, FX and dynamically changing entitlement require separate policies and inputs. Run `uv run --locked pytest tests/test_reconcile.py` for the accounting, duplicate, rights and cutoff cases.

@@ -1,0 +1,25 @@
+{
+  "schema_version": "mdp-request-v1",
+  "dataset_id": "synthetic-cash",
+  "as_of": "2026-09-12T00:00:00Z",
+  "knowledge_mode": "SYSTEM_KNOWN",
+  "records": [
+    {
+      "source_id": "cash-1",
+      "published_at": "2026-09-11T00:00:00Z",
+      "captured_at": "2026-09-11T00:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "cb66629b568bb71c6c2c3275a9b402cf4e6651a679b58e7dccd3c683a7418ec6",
+      "payload": {
+        "payment_id": "one",
+        "event_id": "ordinary-1",
+        "instrument": "SYNTHETIC",
+        "currency": "USD",
+        "paid_date": "2026-09-10",
+        "gross_amount": "91.00"
+      }
+    }
+  ],
+  "options": {}
+}

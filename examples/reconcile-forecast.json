@@ -1,0 +1,38 @@
+{
+  "schema_version": "mdp-request-v1",
+  "dataset_id": "synthetic-v1",
+  "as_of": "2026-09-01T00:00:00Z",
+  "knowledge_mode": "SYSTEM_KNOWN",
+  "records": [
+    {
+      "source_id": "synthetic-1",
+      "published_at": "2026-08-31T00:00:00Z",
+      "captured_at": "2026-08-31T00:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "d44fe6b11404e80c5ddd6d04cead67829ae42a5106b69c0f5c668d1f74d95183",
+      "payload": {
+        "event_id": "ordinary-1",
+        "revision": 1,
+        "instrument": "SYNTHETIC",
+        "declaration_date": "2026-06-10",
+        "ex_date": "2026-08-20",
+        "record_date": "2026-08-20",
+        "payable_date": "2026-09-10",
+        "amount_per_share": "0.91",
+        "currency": "USD",
+        "special": false
+      }
+    }
+  ],
+  "options": {
+    "start": "2026-07-01",
+    "months": 12,
+    "constant_eligible_shares": {
+      "SYNTHETIC": "100"
+    },
+    "regular_cadence_months": {
+      "SYNTHETIC": 3
+    }
+  }
+}
